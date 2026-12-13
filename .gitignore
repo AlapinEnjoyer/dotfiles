@@ -1,5 +1,6 @@
 /result
 /result-*
+/.env
 
 # OS
 .DS_Store

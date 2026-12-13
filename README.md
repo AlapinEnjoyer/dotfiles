@@ -17,7 +17,7 @@ services, and platform-specific exceptions.
 | Home Manager | Zsh, Powerlevel10k, tmux, Ghostty, fonts, CLI tools, mise, OpenCode, and desktop user configuration |
 | Nix-darwin | Mini system settings and declared Homebrew casks |
 | Arch/pacman/AUR | Uno kernel, AMDGPU/Mesa, ROCm, SDDM, Bluetooth, audio, Waybar, Hyprlock/PAM, Zen, and system services |
-| mise | OpenCode, uv, Node, pnpm, Rust; Mini-only upstream Metal llama.cpp |
+| mise | gdu, OpenCode, uv, Node, pnpm, Rust; Mini-only upstream Metal llama.cpp |
 
 Uno's RX 9070 uses the stable TheRock-based ROCm Core SDK at
 `/opt/rocm/core`. `ROCM_PATH` and `ROCM_HOME` are set only on Uno. Uno's
@@ -64,7 +64,7 @@ OpenCode and uv are installed by mise. Home Manager owns their configuration;
 binary. Semble runs through the pinned command:
 
 ```sh
-uvx --from 'semble[mcp]==0.6.0' semble
+uvx --from 'semble[mcp]==0.9.1' semble
 ```
 
 Keep the OpenCode legacy-config conflict checks enabled. See the host guides for

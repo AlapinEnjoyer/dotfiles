@@ -5,6 +5,7 @@
     enable = lib.mkDefault true;
     enableZshIntegration = true;
     globalConfig.tools = {
+      gdu = "latest";
       uv = "latest";
       opencode = "latest";
       node = "latest";

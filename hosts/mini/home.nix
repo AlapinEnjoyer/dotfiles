@@ -12,6 +12,15 @@
 
   programs.home-manager.enable = true;
 
+  programs.mise.package = pkgs.mise.overrideAttrs {
+    cargoBuildNoDefaultFeatures = true;
+    cargoBuildFeatures = [
+      "rustls-native-roots"
+      "self_update"
+      "vfox/vendored-lua"
+    ];
+  };
+
   programs.mise.globalConfig.tools."github:ggml-org/llama.cpp" = {
     version = "latest";
     version_prefix = "b";

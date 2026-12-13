@@ -75,7 +75,8 @@
       tf = "tofu";
       terraform = "tofu";
       tg = "terragrunt";
-      opc = "opencode";
+      op = "opencode";
+      opm = "opencode mini";
       vsc = "code .";
       pn = "pnpm";
       gs = "git status";

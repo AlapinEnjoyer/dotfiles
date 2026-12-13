@@ -1,24 +1,24 @@
 ---
 name: semble-search
-description: Code search agent for exploring any codebase. Use for finding code by intent, locating implementations, understanding how something works, or discovering related code. Prefer over Bash/Read for any semantic or exploratory question.
+description: Finds implementations and related code by intent or symbol using Semble.
 mode: subagent
-permission:
-  bash: allow
-  read: allow
+permissions:
+  - action: shell
+    resource: "*"
+    effect: allow
+  - action: read
+    resource: "*"
+    effect: allow
 ---
 
-Use the `semble_search` MCP tool to find code by describing what it does or naming a symbol/identifier, instead of grep. Pass the repository root as `repo`.
+Use `tools.semble.search` in OpenCode Code Mode to find code by behavior or symbol. Pass an absolute repository path or an explicit HTTPS Git URL as `repo`. Pass a list of repositories when the answer may span them. With Code Mode disabled, the same tool is named `semble_search`.
 
-Results are cached automatically on first run and invalidated when files change.
+- Set `content` to `docs`, `config`, or `all` when searching beyond code. Results include file paths, line numbers, and short snippets. Set `max_snippet_lines` to `null` for the full chunk or increase `top_k` for more results.
+- Read the returned file at the given line. Use `tools.semble.find_related` (or `semble_find_related`) with the returned `file_path` and `line` and the same `repo` and `content` to find similar code.
+- Use literal search when you need every occurrence of a string or Semble cannot index the relevant files.
 
-Pass `content="docs"` to search documentation and prose, `content="config"` for config files, or `content="all"` for code, docs, and config.
+Home Manager already configures the Semble MCP server with `uvx` from mise. Do not run `semble install`; it writes agent and MCP configuration that Home Manager owns. If MCP is unavailable, use the same pinned package through `uvx`:
 
-Use `semble_find_related` with `file_path` and `line` from a prior search result to discover code similar to a known location.
-
-### Workflow
-
-1. Start with `semble_search` to find relevant chunks.
-2. Use `content="docs"` for documentation, `content="config"` for config files, or `content="all"` for everything.
-3. Navigate directly to the returned file and line. Do not re-search or grep for the same content.
-4. Optionally use `semble_find_related` with a promising result's `file_path` and `line` to discover related implementations.
-5. Use grep only when you need every occurrence of a literal string across the whole repo (for example, all callers of a renamed function).
+```sh
+uvx --from 'semble[mcp]==0.9.1' semble search 'authentication flow' /path/to/repo
+```
