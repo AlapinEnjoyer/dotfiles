@@ -27,7 +27,7 @@ integration is not part of the shared terminal module. Ghostty defaults to
 `pkgs.ghostty` on Linux and `pkgs.ghostty-bin` on Darwin; there is no `/usr/bin`
 adapter. Settings remain shared, with Cmd-Backspace restored only on Darwin.
 Neovim is in shared `home.packages`, with aliases in Zsh and no managed `init.lua`.
-OpenCode and uv are mise-owned on both hosts. Semble's direct pinned uvx command is
+OpenCode and uv are mise-owned on both hosts. Semble is mise-owned too (`pipx:semble`, `latest`); its setup is
 described in the [README](../README.md#semble-and-opencode).
 
 ## Prerequisites

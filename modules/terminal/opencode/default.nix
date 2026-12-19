@@ -38,7 +38,7 @@
       };
 
       mcp.servers.semble = {
-        command = [ "uvx" "--from" "semble[mcp]==0.9.1" "semble" ];
+        command = [ "${config.home.homeDirectory}/.local/share/mise/shims/semble" ];
         type = "local";
         protocol = "2026-07-28";
       };

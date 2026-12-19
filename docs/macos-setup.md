@@ -51,7 +51,7 @@ before replacing existing shell startup files.
 | Home Manager | Shell, terminal packages, Git settings, Ghostty, fonts, mise and OpenCode configuration | `just switch-hm` |
 | nix-darwin | macOS settings and nix-homebrew lifecycle | `just switch-darwin` |
 | Homebrew | The casks declared in `hosts/mini/configuration.nix` | `just switch-darwin` reconciles undeclared formulas or casks with `cleanup = "zap"`, including Homebrew-defined cask data |
-| mise | gdu, OpenCode, uv, Node, pnpm, Rust, and Mini-only Metal llama.cpp, all at `latest` | Home Manager installs missing tools outside dry runs; `mise upgrade` upgrades them later |
+| mise | gdu, OpenCode, uv, Node, pnpm, Rust, and Mini-only Metal llama.cpp and Claude Code, all at `latest` | Home Manager installs missing tools outside dry runs; `mise upgrade` upgrades them later |
 | Nix packages | OpenTofu, Terragrunt, gh, ffmpeg, and Neovim | Update pinned inputs |
 | Legacy imperative tools | `hf`, `trv`, and Cargo-installed `rustlings` | Not reproduced by this flake; reconcile individually, preferring Nix or mise |
 
@@ -66,17 +66,14 @@ default build failed to fetch Sigstore's trust root on this Mac during GitHub
 attestation verification. Drop the override in `hosts/mini/home.nix` only after
 the nixpkgs build has been verified to install an attested GitHub release.
 
-Semble's MCP server directly runs
-`uvx --from 'semble[mcp]==0.9.1' semble`; there is no `packages/semble.nix` or Nix
-launcher. Launch OpenCode from a mise-enabled Zsh so it inherits uvx on PATH.
-The first run needs network access and resolves Python dependencies into uv's
-cache; they are not transitively locked by Nix. Do not run `semble install`,
-`uv tool install`, or `uv tool upgrade semble` for this integration. Update the
-pin in `modules/terminal/opencode/default.nix`,
-`modules/terminal/opencode/agents/semble-search.md`,
-`modules/terminal/opencode/AGENTS.md`, `README.md`, this guide, and
-`tests/nix-refactor-smoke.sh` together. Existing standalone copies are neither
-used by MCP nor deleted here. See the
+Semble is declared in mise as `pipx:semble` with the `mcp` extra at `latest`,
+and OpenCode's MCP server runs it through the mise shim
+(`~/.local/share/mise/shims/semble`), so it works without mise on PATH, including
+in the desktop app launched from the Dock; there is no `packages/semble.nix` or
+Nix launcher. Its Python dependencies are resolved by uv at
+install time and are not locked by Nix. Update it with `mise upgrade`. Do not run
+`semble install`, which writes agent and MCP configuration that Home Manager
+owns. Standalone copies (such as `uv tool install semble`) are not used by MCP. See the
 [shared integration notes](../README.md#semble-and-opencode) for safe legacy
 OpenCode conflict handling and remaining runtime verification.
 

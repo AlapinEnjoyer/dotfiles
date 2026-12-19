@@ -11,6 +11,7 @@
       node = "latest";
       pnpm = "latest";
       rust = "latest";
+      "pipx:semble" = { version = "latest"; extras = "mcp"; };
     };
   };
 

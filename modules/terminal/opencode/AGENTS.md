@@ -23,6 +23,4 @@ Pass `content="docs"` to the MCP search tool for documentation and prose, `conte
 4. Set the MCP search tool's `content` field to `docs`, `config`, or `all` when searching beyond code.
 5. Optionally use `tools.semble.find_related` with a result's `file_path` and `line`, and the same `repo` and `content`.
 6. Use literal text search when you need every occurrence of a string or Semble cannot index the relevant files.
-
-Home Manager configures the MCP server. Do not run `semble install`, which can modify managed files. If MCP is unavailable, the pinned CLI fallback is `uvx --from 'semble[mcp]==0.9.1' semble search 'query' /path/to/repo`.
 <!-- SEMBLE_END -->

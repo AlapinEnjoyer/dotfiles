@@ -27,6 +27,8 @@
     prerelease = true;
   };
 
+  programs.mise.globalConfig.tools.claude-code = "latest";
+
   home.packages = with pkgs; [
     exiv2
     smartmontools

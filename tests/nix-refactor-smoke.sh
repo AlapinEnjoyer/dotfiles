@@ -42,16 +42,15 @@ checks=$(nix eval --impure --json --expr '
       assert !(c.xdg.configFile ? "nvim/init.lua");
       assert builtins.all
         (name: builtins.hasAttr name c.programs.mise.globalConfig.tools)
-        [ "gdu" "node" "opencode" "pnpm" "rust" "uv" ];
+        [ "gdu" "node" "opencode" "pnpm" "rust" "uv" "pipx:semble" ];
       assert c.programs.mise.globalConfig.tools.gdu == "latest";
       assert c.programs.mise.globalConfig.tools.uv == "latest";
       assert c.programs.mise.globalConfig.tools.opencode == "latest";
+      assert c.programs.mise.globalConfig.tools."pipx:semble" == { version = "latest"; extras = "mcp"; };
       assert !(c.home.activation ? removeLegacyOpencodeFiles);
       assert lib.hasInfix "run /nix/store/" c.home.activation.miseInstall.data;
       assert !(lib.hasInfix "reshim" c.home.activation.miseInstall.data);
-      assert c.programs.opencode.settings.mcp.servers.semble.command == [
-        "uvx" "--from" "semble[mcp]==0.9.1" "semble"
-      ];
+      assert c.programs.opencode.settings.mcp.servers.semble.command == [ "${c.home.homeDirectory}/.local/share/mise/shims/semble" ];
       assert c.programs.opencode.settings.mcp.servers.semble.protocol == "2026-07-28";
       true;
     isolated = uno.extendModules {
@@ -69,6 +68,8 @@ checks=$(nix eval --impure --json --expr '
   assert shared uno && shared mini && shared cliOnly;
   assert !(builtins.hasAttr "github:ggml-org/llama.cpp" uno.config.programs.mise.globalConfig.tools);
   assert builtins.hasAttr "github:ggml-org/llama.cpp" mini.config.programs.mise.globalConfig.tools;
+  assert !(builtins.hasAttr "claude-code" uno.config.programs.mise.globalConfig.tools);
+  assert mini.config.programs.mise.globalConfig.tools.claude-code == "latest";
   assert mini.config.programs.mise.package.version == uno.config.programs.mise.package.version;
   assert uno.config.programs.mise.package == uno.pkgs.mise;
   assert builtins.elem uno.pkgs.hyprland uno.config.home.packages;
