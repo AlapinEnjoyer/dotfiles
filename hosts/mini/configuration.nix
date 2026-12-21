@@ -30,6 +30,7 @@
     casks = [
       "affinity"
       "anki"
+      "anomaly-hex"
       "appcleaner"
       "betterdisplay"
       "blender"
