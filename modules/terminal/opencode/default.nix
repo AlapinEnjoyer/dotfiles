@@ -14,8 +14,8 @@
       "$schema" = "https://opencode.ai/config.json";
       autoupdate = false;
       username = "Pesto";
-      model = "github-copilot/gpt-6-luna";
-      agents.title.model = "opencode/mimo-v2.6-flash-free.";
+      model = "opencode/muse-ember-1.1-free";
+      agents.title.model = "opencode/muse-ember-1.1-free";
 
       compaction.auto = false;
 
@@ -55,8 +55,6 @@
   xdg.configFile."opencode/plugins/copilot-models.js" = lib.mkIf config.programs.opencode.enable {
     source = ./plugins/copilot-models.js;
   };
-
-  home.sessionVariables.OPENCODE_ENABLE_EXA = "1";
 
   programs.zsh.initContent = lib.mkOrder 550 ''
     if [[ -r "$HOME/projects/dotfiles/.env" ]]; then

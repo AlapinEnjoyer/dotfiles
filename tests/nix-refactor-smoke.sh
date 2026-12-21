@@ -42,7 +42,7 @@ checks=$(nix eval --impure --json --expr '
       assert !(c.xdg.configFile ? "nvim/init.lua");
       assert builtins.all
         (name: builtins.hasAttr name c.programs.mise.globalConfig.tools)
-        [ "gdu" "node" "opencode" "pnpm" "rust" "uv" "pipx:semble" ];
+        [ "gdu" "node" "opencode" "pnpm" "rust" "uv" "pipx:semble" "github:nklmilojevic/sofka" ];
       assert c.programs.mise.globalConfig.tools.gdu == "latest";
       assert c.programs.mise.globalConfig.tools.uv == "latest";
       assert c.programs.mise.globalConfig.tools.opencode == "latest";

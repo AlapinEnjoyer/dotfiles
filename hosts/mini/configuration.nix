@@ -40,6 +40,7 @@
       "google-chrome"
       "obsidian"
       "opencode-desktop"
+      "rex-app@snapshot"
       "stats"
       "tailscale-app"
       "visual-studio-code"

@@ -79,6 +79,7 @@
       opm = "opencode mini";
       vsc = "code .";
       pn = "pnpm";
+      sf = "sofka";
       gs = "git status";
       ga = "git add";
       gc = "git commit";

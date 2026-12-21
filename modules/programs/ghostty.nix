@@ -23,12 +23,11 @@
       cursor-style = "block";
       cursor-style-blink = false;
       shell-integration-features = "no-cursor, ssh-terminfo, ssh-env";
-      font-family = "MartianMono Nerd Font";
+      font-family = "MonoLisa";
       font-size = 18;
       term = "xterm-256color";
       keybind = [ "shift+enter=text:\\n" ]
         ++ lib.optional pkgs.stdenv.hostPlatform.isDarwin "cmd+backspace=text:\\x15";
-      env = [ "OPENCODE_ENABLE_EXA=1" ];
     };
   };
 }
